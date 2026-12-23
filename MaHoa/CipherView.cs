@@ -117,7 +117,11 @@ internal sealed class CipherView : Panel
         settings.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         settings.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
 
-        var generate = Ui.Button("Tạo cặp khóa", Color.White, Ui.Ink, 132);
+        var generate = Ui.Button("Tạo cặp khóa", Color.White, Ui.Ink, 150);
+        generate.AutoSize = true;
+        generate.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        generate.Padding = new Padding(12, 4, 12, 4);
+        generate.MinimumSize = new Size(140, 35);
         generate.Click += async (_, _) => await GenerateRsa(generate);
         settings.Controls.Add(generate, 0, 0);
         settings.Controls.Add(Ui.Label("Khóa tạo sẵn 2048 bit mã hóa tối đa 190 byte UTF-8.", 9, Ui.Muted), 1, 0);
